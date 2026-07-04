@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "id": "example-industrial-demo",
+  "name": "Industrial Demo Inspection",
+  "revision": 1,
+  "camera": {
+    "driver": "simulation",
+    "address": "offline",
+    "exposure_us": 10000,
+    "gain_db": 0,
+    "brightness": 0,
+    "contrast": 1,
+    "trigger_mode": "software",
+    "auto_reconnect": true,
+    "reconnect_seconds": 3,
+    "encoder_enabled": false,
+    "encoder_pulses_per_mm": 1
+  },
+  "calibration": {"mode":"pixel_scale","mm_per_pixel_x":0.1,"mm_per_pixel_y":0.1,"origin_x":0,"origin_y":0,"rotation_deg":0,"matrix":[[1,0,0],[0,1,0],[0,0,1]]},
+  "regions": [
+    {"id":"main-roi","name":"Main Inspection ROI","shape":"rectangle","points":[[0.1,0.1],[0.9,0.9]],"include":true,"locked":false,"rotation":0},
+    {"id":"measure-line","name":"Width Measurement","shape":"line","points":[[0.25,0.5],[0.75,0.5]],"include":true,"locked":false,"rotation":0}
+  ],
+  "tools": [
+    {"id":"presence-1","name":"Part Present","type":"presence","enabled":true,"region_id":"main-roi","parameters":{"threshold":80},"min_value":5,"max_value":100},
+    {"id":"edge-1","name":"Part Edges","type":"edge","enabled":true,"region_id":"main-roi","parameters":{"low":50,"high":150},"min_value":1,"max_value":1000},
+    {"id":"measure-1","name":"Reference Width","type":"measurement","enabled":true,"region_id":"measure-line","parameters":{"metric":"distance"},"min_value":1,"max_value":1000}
+  ],
+  "communication": {"tcp_enabled":false,"tcp_mode":"client","tcp_host":"127.0.0.1","tcp_port":9000,"udp_enabled":false,"udp_host":"127.0.0.1","udp_port":9001,"modbus_enabled":false,"modbus_host":"127.0.0.1","modbus_port":502,"serial_enabled":false,"serial_port":"COM1","serial_baud":115200,"output_format":"{job},{status},{cycle_ms:.1f}"},
+  "global_pass_expression":"all_tools_pass",
+  "image_source":"",
+  "notes":"Example offline inspection job",
+  "created_utc":"2026-07-04T00:00:00+00:00",
+  "modified_utc":"2026-07-04T00:00:00+00:00"
+}
